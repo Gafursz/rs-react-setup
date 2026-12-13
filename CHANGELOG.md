@@ -19,20 +19,20 @@
 - **Implementation:** Used fetch, async/await, TypeScript types, HTTP error handling and response validation.
 - **Concepts explained:** API requests, promises, JSON responses, generics and asynchronous error handling.
 
-## 2026-12-10 — Initial state and temperature units
+## 2026-12-9 — Initial state and temperature units
 
 - **Did:** Implemented Celsius and Fahrenheit selection and removed the predefined city.
 - **Decision & justification:** Chose an empty initial search so users can select their own location without an automatic weather request.
 - **Implementation:** Stored temperatures in Celsius and converted them for display according to the selected units.
 - **Concepts explained:** Union types, controlled forms, conditional rendering and temperature conversion.
 
-## 2026-12-11 — Local Storage
+## 2026-12-10 — Local Storage
 
 - **Did:** Implemented a reusable useLocalStorage hook for saved-city persistence.
 - **Implementation:** Used lazy state initialization, JSON serialization, useEffect and error handling.
 - **Concepts explained:** Custom hooks, persistent state, effect dependencies and data validation.
 
-## 2026-12-12 — Effect cleanup and error recovery
+## 2026-12-11 — Effect cleanup and error recovery
 
 - **Did:** Implemented request cancellation, loading states, API error messages and an Error Boundary.
 - **Implementation:** Used AbortController and effect cleanup to cancel outdated requests and prevent stale results from updating the application.
