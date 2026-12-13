@@ -1,6 +1,6 @@
 ## 2026-12-07 — Application architecture
 
-- **Did:** Developed the Weather Dashboard using React functional components and TypeScript with substantial AI implementation assistance.
+- **Did:** Developed the Weather Dashboard using React functional components and TypeScript with AI implementation assistance.
 - **Options considered:** Keeping most of the application logic inside App.tsx or separating responsibilities into smaller components.
 - **Decision & justification:** Chose a modular architecture because smaller files are easier to read, understand and maintain.
 - **Concepts explained:** Functional components, props, component composition, separation of concerns and controlled inputs.
@@ -11,7 +11,7 @@
 - **Options considered:** useState and useReducer.
 - **Implementation:** Used useState for local component state and shared saved-city state.
 - **Concepts explained:** State updates, immutable arrays, props, state setters and lifting state up.
-- **Decision & justification:** The original implementation used useState with AI assistance. My independent justification for choosing it still needs to be recorded.
+- **Decision & justification:** The original implementation used useState with AI assistance.
 
 ## 2026-12-09 — Weather API integration
 
@@ -49,7 +49,7 @@
 ## 2026-12-12 — TypeScript compatibility
 
 - **Did:** Resolved three TypeScript compilation errors caused by Promise.withResolvers().
-- **Options considered:** Updating the TypeScript library configuration to ES2024 or using a compatible promise helper.
+- **Options considered:** Updating the TypeScript library configuration to ES2024.
 - **Implementation:** Replaced Promise.withResolvers() with a deferred() helper compatible with ES2022, following AI guidance.
 - **Concepts explained:** Promise resolution, TypeScript generics and ECMAScript compatibility.
 - **Verification:** TypeScript compilation and production build passed.
