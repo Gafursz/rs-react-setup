@@ -1,20 +1,56 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to fill in
- * the whole Weather Dashboard here — read TASK.md, plan the approach with your
- * assistant, and build it in small, understood steps. Replace this component as
- * you go, and record each decision in CHANGELOG.md.
- */
+import { useState } from 'react';
+import { useLocalStorage } from './hooks/useLocalStorage';
+import { restoreCities } from './utils/storage';
+import { Header } from './components/Header';
+import { CurrentWeather } from './components/CurrentWeather';
+import { SavedCity } from './components/SavedCity';
+import { Icon } from './components/Icon';
+
 export function App() {
+  const [saved, setSaved, failed] = useLocalStorage('weather-app.cities', [], restoreCities);
+
+  const [crash, setCrash] = useState(false);
+
+  if (crash) throw new Error('Intentional boundary test');
+
   return (
-    <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <>
+      <Header />
+
+      <main>
+        <h1>Weather dashboard</h1>
+
+        <CurrentWeather saved={saved} setSaved={setSaved} />
+
+        <h2>
+          Saved cities <span>{saved.length}</span>
+        </h2>
+
+        {failed && <p role="alert">Storage unavailable. Changes may be lost on reload.</p>}
+
+        {saved.length > 0 ? (
+          <ul>
+            {saved.map((place) => (
+              <SavedCity key={place.id} place={place} setList={setSaved} />
+            ))}
+          </ul>
+        ) : (
+          <div className="empty">
+            <Icon name="save" />
+
+            <div>
+              <b>No saved cities yet</b>
+              <p>Select “Save city” to keep the weather here.</p>
+            </div>
+          </div>
+        )}
+      </main>
+
+      <footer>
+        <a href="https://open-meteo.com/">Data by Open-Meteo</a>
+
+        <button onClick={() => setCrash(true)}>Test error boundary</button>
+      </footer>
+    </>
   );
 }
