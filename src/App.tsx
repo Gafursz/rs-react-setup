@@ -6,15 +6,20 @@
  * assistant, and build it in small, understood steps. Replace this component as
  * you go, and record each decision in CHANGELOG.md.
  */
+
+import { Route, Routes } from 'react-router';
+import { Layout } from './components/Layout';
+import { About } from './pages/About';
+import { Characters } from './pages/Characters';
+
 export function App() {
   return (
-    <main>
-      <h1>Character Catalog — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <Routes>
+      <Route path="/" element={<Layout />}>
+        <Route index element={<Characters />} />
+        <Route path="about" element={<About />} />
+        <Route path="*" element={<h2>Page not found</h2>} />
+      </Route>
+    </Routes>
   );
 }
