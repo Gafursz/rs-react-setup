@@ -22,7 +22,7 @@ export function Layout() {
         </h1>
 
         <nav className="navigation" aria-label="Main">
-          <NavLink to="/" end>
+          <NavLink to="/?page=1" end>
             Characters
           </NavLink>
           <NavLink to="/about">About</NavLink>
