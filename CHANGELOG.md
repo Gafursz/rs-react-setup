@@ -47,3 +47,11 @@
 - **Decision & justification:** I chose Gafursz as the author name. It matches the username on the linked GitHub profile.
 - **Concepts explained:** React Router handles navigation to /about inside the app. The two external links use HTML <a> elements.
 - **TODO:** Add a clear 404 message and a link back to the catalog for unknown routes.
+
+## 2026-12-20 — Feature 7 — 404 page
+
+- **Did:** Updated the existing wildcard route with a 404 message and a link back to the catalog. AI assistance supplied the page styling, routing changes and a test of the return link.
+- **Options considered:** This step uses the shared layout from Feature 2 and the URL structure from Feature 3.
+- **Decision & justification:** The catalog starts at `/?page=1`, so the return link works even when someone opens an unknown URL directly.
+- **Concepts explained:** The `*` route handles unmatched paths. A path such as `/details/999999` still matches the details route, where the panel handles a missing character.
+- **TODO:** Review unit test coverage in Feature 8.
