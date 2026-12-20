@@ -1,17 +1,19 @@
 import { useState } from 'react';
-import { Navigate, useSearchParams } from 'react-router';
+import { Navigate, NavLink, Outlet, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { Pagination } from '../components/Pagination';
 import { useCharacters } from '../hooks/useCharacters';
+import type { Character } from '../services/characters';
 import './Characters.css';
 
 function SearchBar({ search }: { search: string }) {
-  const [params, setParams] = useSearchParams();
+  const [params] = useSearchParams();
+  const navigate = useNavigate();
   function changeSearch(value: string) {
     const next = new URLSearchParams(params);
     next.set('page', '1');
     if (value) next.set('search', value);
     else next.delete('search');
-    setParams(next);
+    navigate({ pathname: '/', search: next.toString() });
   }
 
   return (
@@ -66,12 +68,17 @@ export function Characters() {
         <SearchBar key={params.toString()} search={search} />
       </div>
       {validPage ? (
-        <Results
-          key={`${page}:${attempt}:${search}`}
-          page={page}
-          search={search}
-          retry={() => setAttempt(attempt + 1)}
-        />
+        <div className="catalog-body">
+          <div className="catalog-results">
+            <Results
+              key={`${page}:${attempt}:${search}`}
+              page={page}
+              search={search}
+              retry={() => setAttempt(attempt + 1)}
+            />
+          </div>
+          <Outlet />
+        </div>
       ) : (
         <FirstPage />
       )}
@@ -105,18 +112,31 @@ function Results({ page, search, retry }: ResultsProps) {
       <output className="catalog-count">
         Page {page} of {data.info.pages} · {data.info.count} results
       </output>
-      <ul className="character-grid">
-        {data.results.map((character) => (
-          <li key={character.id}>
+      <CharacterGrid characters={data.results} />
+      <Pagination page={page} total={data.info.pages} />
+    </>
+  );
+}
+
+function CharacterGrid({ characters }: { characters: Character[] }) {
+  const { search } = useLocation();
+  return (
+    <ul className="character-grid">
+      {characters.map((character) => (
+        <li key={character.id}>
+          <NavLink
+            className="character-card"
+            to={{ pathname: `/details/${character.id}`, search }}
+            aria-label={character.name}
+          >
             <img src={character.image} loading="lazy" alt="" width="150" height="150" />
             <h3>{character.name}</h3>
             <span data-status={character.status}>
               {character.status} · {character.species}
             </span>
-          </li>
-        ))}
-      </ul>
-      <Pagination page={page} total={data.info.pages} />
-    </>
+          </NavLink>
+        </li>
+      ))}
+    </ul>
   );
 }

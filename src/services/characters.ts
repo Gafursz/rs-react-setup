@@ -22,11 +22,27 @@ export async function getCharacters(
 
   const response = await fetch(url.href, { signal });
 
-  // The API uses 404 for both empty searches and pages past the last result.
   if (response.status === 404) {
     return { info: { count: 0, pages: 0 }, results: [] };
   }
   if (!response.ok) throw new Error(`Character request failed (${response.status})`);
 
+  return response.json();
+}
+
+export interface CharacterDetails extends Character {
+  gender: string;
+  origin: { name: string };
+  location: { name: string };
+  episode: string[];
+}
+
+export async function getCharacter(
+  id: string,
+  signal: AbortSignal,
+): Promise<CharacterDetails | null> {
+  const response = await fetch(`https://rickandmortyapi.com/api/character/${id}`, { signal });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`Character request failed (${response.status})`);
   return response.json();
 }

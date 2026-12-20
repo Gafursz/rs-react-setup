@@ -23,3 +23,11 @@
 - **Decision & justification:** I chose Option A because it separates the character's identity from the catalog settings. It makes it easy to keep the same page when I open and close details. Optional filters also fit naturally in a searchable catalog, and I can add more later.
 - **Concepts explained:** The catalog uses `?page=2&search=rick`. The API uses `page=2&name=rick`. Its `results` array contains the characters, and `info.pages` gives the number of pages for the current search.
 - **TODO:** Keep the page and search when opening `/details/:id` in Feature 4.
+
+## 2026-12-19 — Feature 4 — Character details
+
+- **Did:** Added a nested detail route, linked cards, a close control, loading and error states, and tests. AI used to explain and guide the implementation and tests.
+- **Options considered:** The URL alternatives were compared in Feature 3.
+- **Decision & justification:** I kept the character ID in the path and the list settings in the query string so I can open and close a character without losing my page or search.
+- **Concepts explained:** A second Outlet renders details beside the list. The detail component reads the ID with useParams. The close link keeps the query string even on a direct visit. Changing the page or submitting a search closes the panel.
+- **TODO:** Review search behavior in Feature 5.

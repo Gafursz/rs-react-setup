@@ -76,7 +76,7 @@
 }
 
 .character-grid li {
-  padding: 16px 20px 17px;
+  display: grid;
   background: #ffe2ce;
   border-radius: 24px;
   box-shadow: 0 4px 0 #26255b0d;
@@ -117,7 +117,7 @@
   font-size: 0.9rem;
 }
 
-.character-grid span::before {
+.catalog-body [data-status]::before {
   content: '';
   display: inline-block;
   width: 9px;
@@ -127,10 +127,10 @@
   margin-right: 7px;
 }
 
-.character-grid [data-status='Alive']::before {
+.catalog-body [data-status='Alive']::before {
   background: #159970;
 }
-.character-grid [data-status='Dead']::before {
+.catalog-body [data-status='Dead']::before {
   background: #ce4655;
 }
 
@@ -154,6 +154,15 @@
     flex-direction: column;
     min-height: 0;
     padding-block: clamp(14px, 4vh, 32px) 16px;
+  }
+  .catalog-body {
+    flex: 1;
+    min-height: 0;
+  }
+  .catalog-results {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
   }
   .character-grid {
     overflow-y: auto;

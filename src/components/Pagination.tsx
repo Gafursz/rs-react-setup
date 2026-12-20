@@ -1,12 +1,13 @@
-import { useSearchParams } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 
 export function Pagination({ page, total }: { page: number; total: number }) {
-  const [params, setParams] = useSearchParams();
+  const [params] = useSearchParams();
+  const navigate = useNavigate();
 
   function goToPage(number: number) {
     const next = new URLSearchParams(params);
     next.set('page', String(number));
-    setParams(next);
+    navigate({ pathname: '/', search: next.toString() });
   }
 
   const pages = Array.from({ length: total }, (_, i) => i + 1);
