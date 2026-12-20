@@ -55,3 +55,11 @@
 - **Decision & justification:** The catalog starts at `/?page=1`, so the return link works even when someone opens an unknown URL directly.
 - **Concepts explained:** The `*` route handles unmatched paths. A path such as `/details/999999` still matches the details route, where the panel handles a missing character.
 - **TODO:** Review unit test coverage in Feature 8.
+
+## 2026-12-20 — Feature 8 — Organize unit tests
+
+- **Did:** Reviewed the 14 existing tests for routing, pagination, search, character details, error handling and the 404 page. AI assistance reorganized them and updated the Vitest and TypeScript configuration.
+- **Options considered:** Keep one test file or split the tests by component and page.
+- **Decision & justification:** I chose the same structure as my weather task. The startup check stays in `tests/App.test.tsx`, and the other tests are grouped by the part of the catalog they cover.
+- **Concepts explained:** `tests/test-utils.tsx` shares the in-memory router and mocked network setup. Each test starts with a fresh mock response. Vitest runs the unit tests separately from the Playwright tests in `e2e/`.
+- **TODO:** Plan the Playwright user journeys and test structure for Feature 9.

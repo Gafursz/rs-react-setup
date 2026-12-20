@@ -25,9 +25,10 @@ export default defineConfig({
     setupFiles: './vitest.setup.ts',
     css: true,
     // Vitest owns unit/component tests under src/; Playwright owns e2e/ (keep the globs separate).
-    include: ['src/**/*.{test,spec}.{ts,tsx}'],
+    include: ['{src,tests}/**/*.{test,spec}.{ts,tsx}'],
     coverage: {
       provider: 'v8',
+      include: ['src/**/*.{ts,tsx}'],
       reporter: ['text', 'html'],
       // Enforce the task's coverage bar (see TASK.md — statements >= 80%).
       thresholds: {
