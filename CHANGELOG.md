@@ -20,7 +20,7 @@
 
 - **Did:** Chose the URL structure for the catalog and tested how page and search values map to requests to the Rick and Morty API.
 - **Options considered:** Query parameters for page and search with a dynamic detail route, or path parameters for both page and character ID.
-- **Decision & justification:** I chose Option A because it separates the character's identity from the catalog settings. It makes it easy to keep the same page when I open and close details. Optional filters also fit naturally in a searchable catalog, and I can add more later.
+- **Decision & justification:** I chose query parameters because it separates the character's identity from the catalog settings. It makes it easy to keep the same page when I open and close details. Optional filters also fit naturally in a searchable catalog, and I can add more later.
 - **Concepts explained:** The catalog uses `?page=2&search=rick`. The API uses `page=2&name=rick`. Its `results` array contains the characters, and `info.pages` gives the number of pages for the current search.
 - **TODO:** Keep the page and search when opening `/details/:id` in Feature 4.
 
@@ -31,3 +31,19 @@
 - **Decision & justification:** I kept the character ID in the path and the list settings in the query string so I can open and close a character without losing my page or search.
 - **Concepts explained:** A second Outlet renders details beside the list. The detail component reads the ID with useParams. The close link keeps the query string even on a direct visit. Changing the page or submitting a search closes the panel.
 - **TODO:** Review search behavior in Feature 5.
+
+## 2026-12-20 — Feature 5 — Search reflected in the URL
+
+- **Did:** Reviewed the search behavior already implemented in Features 3 and 4. Browser checks with saved API responses confirmed that a new search starts on page 1, changing pages keeps the filter, and clearing the search removes it from the URL. No code changes were needed.
+- **Options considered:** In Feature 3, I compared query parameters with path parameters for the catalog URL.
+- **Decision & justification:** I kept search as an optional query parameter so I can open and close character details without losing my filter or page.
+- **Concepts explained:** useSearchParams() reads the current filter from the URL. For example, ?page=2&search=rick loads the second page of results for “rick”. Refreshing the page or using Back and Forward restores the search shown in the URL.
+- **TODO:** Add author information and a link to the RS School React course on the About page.
+
+## 2026-12-20 — Feature 6 — About page
+
+- **Did:** Added links to my GitHub profile and the RS School React course. I ran all 13 tests, lint, formatting and the production build successfully.
+- **Options considered:** Display my first name, full name or GitHub username.
+- **Decision & justification:** I chose Gafursz as the author name. It matches the username on the linked GitHub profile.
+- **Concepts explained:** React Router handles navigation to /about inside the app. The two external links use HTML <a> elements.
+- **TODO:** Add a clear 404 message and a link back to the catalog for unknown routes.
