@@ -1,9 +1,11 @@
-import { NavLink, Outlet } from 'react-router';
+import { NavLink, Outlet, useMatch } from 'react-router';
 import './Layout.css';
 
 export function Layout() {
+  const isAbout = useMatch('/about');
+
   return (
-    <div className="layout">
+    <div className={isAbout ? 'layout about-layout' : 'layout'}>
       <header className="sidebar">
         <h1 className="brand">
           <svg
@@ -18,7 +20,7 @@ export function Layout() {
             <circle cx="20" cy="20" r="13" />
             <ellipse cx="20" cy="20" rx="20" ry="5" transform="rotate(-30 20 20)" />
           </svg>
-          Character Catalog
+          {isAbout ? 'Paperfolk' : 'Character Catalog'}
         </h1>
 
         <nav className="navigation" aria-label="Main">
