@@ -12,7 +12,7 @@ test('opens and closes character details', async ({ page }) => {
 
   await expect(page.getByRole('complementary', { name: 'Character details' })).toBeVisible();
 
-  await page.getByRole('link', { waituntil: 5000, name: 'Close details' }).click();
+  await page.getByRole('link', { name: 'Close details' }).click();
 
   await expect(page).toHaveURL('/?page=1&search=rick');
 
