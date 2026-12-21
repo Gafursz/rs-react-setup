@@ -63,3 +63,23 @@
 - **Decision & justification:** I chose the same structure as my weather task. The startup check stays in `tests/App.test.tsx`, and the other tests are grouped by the part of the catalog they cover.
 - **Concepts explained:** `tests/test-utils.tsx` shares the in-memory router and mocked network setup. Each test starts with a fresh mock response. Vitest runs the unit tests separately from the Playwright tests in `e2e/`.
 - **TODO:** Plan the Playwright user journeys and test structure for Feature 9.
+
+## 2026-12-21 — Feature 9 — Playwright test structure
+
+- **Did:** Planned four browser tests for pagination, opening and closing character details, searching, and returning to the catalog from a 404 page.
+- **Options considered:** Inline selectors and the Page Object Model.
+- **Decision & justification:** I chose inline selectors because they are simple to write, understand and debug. For a small application like this catalog, I can use fewer files and less code without adding another layer of architecture.
+- **Concepts explained:** An inline locator identifies a control directly in the test. For example, Playwright can find the next page button by its role and accessible name. The test can then check both the URL and the results on screen.
+- **TODO:** Write the four tests in e2e/ and run them headlessly against the production build.
+
+## 2026-12-21 — Feature 9 — API mocking in Playwright
+
+- **Did:** Ran the five browser tests three times with five workers and then with one worker. Six runs failed in parallel and two failed with one worker. A Playwright trace showed that the browser blocked the page 2 response because it lacked the required CORS header. I used AI to help diagnose the trace and prepare a shared mock helper.
+- **Options considered:** Live API requests or mocked responses in Playwright.
+- **Decision & justification:** I chose API mocking for Playwright E2E tests because it makes tests more stable, predictable, and independent of external API availability. It allows me to control response data and test different scenarios, including pagination, searching, character details, and error handling. The disadvantage is that mocked tests cannot verify real API integration, so I will also check the application manually using the live API.
+- **Concepts explained:** Playwright intercepts matching requests with `page.route()` and supplies test data with `route.fulfill()`. The browser still runs the built app and follows its real routes.
+- **Verification:** After introducing API mocking, all 15 repeated
+  test runs passed with five parallel workers in 8.7 seconds.
+  The standard Playwright suite also passed all five tests.
+- **TODO:** Verify the application manually against the live API
+  and prepare for deployment.
