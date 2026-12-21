@@ -83,3 +83,10 @@
   The standard Playwright suite also passed all five tests.
 - **TODO:** Verify the application manually against the live API
   and prepare for deployment.
+
+## 2026-12-21 — Live API verification and favicon
+
+- **Manual verification:** I ran the production preview with the live Rick and Morty API. I checked pagination, search, empty results, profile links, refresh, closing a profile, Back and Forward navigation, About links and the 404 return link. All checks passed locally.
+- **Testing:** All 14 unit tests and 5 Playwright tests passed. Statement coverage reached 98.30%. I removed the invalid `waituntil` option from the close link locator and added the ringed planet favicon.
+- **AI assistance:** AI provided implementation examples and explained styling, Playwright test snippets, a shared mock API helper. It also helped diagnose the CORS error in the Playwright trace. I chose the router, routing mode, URL structure, inline selectors and mock strategy, and ran the checks locally.
+- **Next:** Deploy the built app with an SPA fallback. Verify direct links and page refreshes on the deployed site, then open a pull request from `routing_Gafursz` into `routing`.
