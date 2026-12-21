@@ -1,0 +1,66 @@
+.not-found {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 100%;
+  text-align: center;
+  container-type: inline-size;
+}
+
+.not-found h2 {
+  margin: 0;
+  font-size: clamp(1.6rem, 5cqi, 2.25rem);
+  line-height: 1.15;
+}
+
+.error-code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.14em;
+  font-size: min(35cqi, 28vh, 13rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: normal;
+}
+
+.error-code span {
+  width: 1.42em;
+  margin-inline: -0.1em;
+  color: transparent;
+  background: url('../components/orbit.svg') center / contain no-repeat;
+}
+
+.not-found p {
+  color: #42486c;
+  max-width: 42ch;
+  margin: 14px 0 26px;
+  line-height: 1.6;
+}
+
+.not-found a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 25px;
+  background: #5555b9;
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 32px;
+}
+
+.not-found a:hover {
+  background: #413e9a;
+}
+
+.not-found a:focus-visible {
+  outline: 3px solid #202651;
+  outline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .not-found {
+    min-height: 62svh;
+  }
+}

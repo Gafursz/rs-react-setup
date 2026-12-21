@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220">
+  <defs>
+    <path id="star" d="M0-20Q2-2 17 0Q2 2 0 20Q-2 2-17 0Q-2-2 0-20Z"/>
+  </defs>
+  <g transform="rotate(-24 160 110)">
+    <ellipse cx="160" cy="110" rx="132" ry="26" fill="none" stroke="#58bfa8" stroke-width="15"/>
+    <circle cx="160" cy="110" r="81" fill="#777bd0"/>
+    <circle cx="162" cy="98" r="72" fill="#a3a6f6"/>
+    <g fill="#898cdf">
+      <circle cx="139" cy="66" r="14"/>
+      <circle cx="117" cy="89" r="6"/>
+      <circle cx="200" cy="96" r="9"/>
+      <circle cx="168" cy="155" r="7"/>
+    </g>
+    <path d="M28 110a132 26 0 0 0 264 0" fill="none" stroke="#94e4ce" stroke-width="15"/>
+  </g>
+  <use href="#star" x="50" y="57" fill="#fff"/>
+  <use href="#star" x="265" y="155" fill="#fff"/>
+  <use href="#star" transform="translate(291 125) scale(.58)" fill="#8589da"/>
+  <circle cx="66" cy="190" r="9" fill="#ffa981"/>
+  <circle cx="252" cy="25" r="6" fill="#ffabbd"/>
+</svg>

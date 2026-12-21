@@ -1,0 +1,98 @@
+body {
+  margin: 0;
+  background: #fbfaff;
+  color: #202651;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  padding: 40px 22px;
+  background:
+    radial-gradient(ellipse 190px 145px at 5% 97%, #7b83cc 99%, transparent),
+    radial-gradient(circle 167px at 72% 98%, #acf0db 99%, transparent),
+    radial-gradient(circle 218px at 0 100%, #a8acf2 99%, transparent), #e4e5fc;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.brand svg {
+  flex-shrink: 0;
+}
+
+.navigation {
+  display: grid;
+  gap: 8px;
+  margin-top: 48px;
+}
+
+.navigation a {
+  border-radius: 30px;
+  padding: 14px 18px;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.navigation a:hover {
+  background: #ffffff80;
+}
+
+.navigation a[aria-current='page'] {
+  background: white;
+  color: #413e9a;
+}
+
+.navigation a:focus-visible {
+  outline: 3px solid #413e9a;
+  outline-offset: 2px;
+}
+
+.content {
+  padding: clamp(20px, 4vw, 56px);
+}
+
+.content h2 {
+  margin: 0 0 24px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.05em;
+}
+
+@media (max-height: 520px), (max-width: 760px) {
+  .sidebar {
+    background: #e4e5fc;
+  }
+}
+
+@media (max-width: 760px) {
+  .layout {
+    display: block;
+  }
+
+  .sidebar {
+    padding: 20px;
+  }
+
+  .navigation {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 18px;
+    text-align: center;
+  }
+
+  .navigation a {
+    padding-inline: 8px;
+  }
+}
