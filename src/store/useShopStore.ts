@@ -7,37 +7,54 @@ type LoadingStatus = 'idle' | 'loading' | 'success' | 'error';
 interface ShopState {
   selectedCategory: string;
   setCategory: (category: string) => void;
-
   products: Product[];
   status: LoadingStatus;
-  loadProducts: () => Promise<void>;
+  loadProducts: (category?: string) => Promise<void>;
 }
+
+let activeController: AbortController | null = null;
 
 export const useShopStore = create<ShopState>()((set, get) => ({
   selectedCategory: 'all',
-
-  setCategory: (category) => set({ selectedCategory: category }),
   products: [],
   status: 'idle',
 
-  loadProducts: async () => {
-    const { status } = get();
+  setCategory: (category) => {
+    void get().loadProducts(category);
+  },
 
-    if (status === 'loading' || status === 'success') {
+  loadProducts: async (category = get().selectedCategory) => {
+    const { status, selectedCategory } = get();
+
+    if (category === selectedCategory && (status === 'loading' || status === 'success')) {
       return;
     }
 
-    set({ status: 'loading' });
+    activeController?.abort();
+
+    const controller = new AbortController();
+    activeController = controller;
+
+    set({ selectedCategory: category, status: 'loading' });
 
     try {
-      const products = await fetchProducts();
+      const products = await fetchProducts(category, controller.signal);
 
-      set({
-        products,
-        status: 'success',
-      });
+      if (activeController !== controller) {
+        return;
+      }
+
+      set({ products, status: 'success' });
     } catch {
+      if (activeController !== controller) {
+        return;
+      }
+
       set({ status: 'error' });
+    } finally {
+      if (activeController === controller) {
+        activeController = null;
+      }
     }
   },
 }));

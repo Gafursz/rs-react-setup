@@ -111,40 +111,122 @@ Zustand concepts, receive implementation examples.
 
 **Justification:**
 
-I chose live API requests because I want to gain more experience
-working with external APIs and asynchronous JavaScript. This approach
-allows me to practice loading and error handling, manage asynchronous
-actions in Zustand and receive updated product information when
-available. It also provides useful preparation for Task 4.
+I chose live API requests to gain experience working with external
+APIs, asynchronous JavaScript and Zustand actions. This approach
+allows me to practice loading and error handling, receive updated
+product information and prepare for Task 4.
 
-### Implementation progress — Product fetching and rendering
+### Decision 2 — Category filtering
+
+**Options considered:** Client-side and server-side filtering.
+
+**Decision:** Server-side filtering.
+
+**Justification:**
+
+I chose server-side filtering because it allows the application
+to request products belonging to a selected category. This approach
+is suitable for larger e-commerce applications, can reduce browser
+memory usage and provides experience with dynamic API requests.
+
+### Decision 3 — Handling overlapping API requests
+
+**Options considered:** Disabling category buttons during loading
+and cancelling previous requests using AbortController.
+
+**Decision:** AbortController with a stale-response guard.
+
+**Justification:**
+
+I chose AbortController because it allows users to switch categories
+without waiting for previous requests to finish. The stale-response
+guard prevents outdated responses from replacing the latest selected
+category. This also helped me understand race conditions in
+asynchronous JavaScript.
+
+### Decision 4 — Component testing strategy
+
+**Options considered:** Separate and combined component tests.
+
+**Decision:** Test ProductList and ProductCard together.
+
+**Justification:**
+
+I chose combined component testing to reduce repetitive test code,
+simplify maintenance and verify how both components work together
+when displaying product information.
+
+### Decision 5 — API testing strategy
+
+**Options considered:** Vitest fetch mocking and Mock Service Worker (MSW).
+
+**Decision:** Mock fetch using Vitest.
+
+**Justification:**
+
+I chose Vitest because it was already installed in the project and
+allows me to simulate successful and unsuccessful API responses
+without additional dependencies or live network requests.
+
+### Implementation progress
 
 - Defined the Product TypeScript interface.
-- Created an API service for fetching products from Fake Store API.
+- Created an API service for fetching products.
 - Implemented asynchronous product loading in Zustand.
 - Added idle, loading, success and error states.
 - Implemented retry functionality for failed requests.
-- Created reusable ProductCard and ProductList components.
-- Displayed product images, titles, ratings and prices.
-- Successfully fetched 20 products from the API.
+- Created reusable ProductCard, ProductList and CategoryFilter components.
+- Implemented server-side filtering with five category buttons.
+- Added request cancellation and stale-response protection.
+- Prevented duplicate API requests.
+
+### Automated testing
+
+- Tested product rendering, images, ratings, prices and empty lists.
+- Tested successful, unsuccessful and invalid API responses.
+- Verified category-specific requests and AbortSignal forwarding.
+- Isolated App tests from live API requests.
+- Reset Zustand state before each App test.
+- Tested error handling and retry functionality.
+
+### Manual testing
+
+Used Chrome DevTools to simulate slow and offline network conditions.
+Verified category switching, request cancellation, duplicate request
+prevention and successful recovery after restoring connectivity.
 
 ### Concepts learned
 
-- Asynchronous Zustand actions.
-- Fetch API and async/await.
-- Conditional rendering.
-- React useEffect.
-- TypeScript component props.
-- Rendering lists using map() and unique keys.
-- Component separation and reusability.
+- Asynchronous Zustand actions and conditional rendering.
+- Dynamic API requests and server-side filtering.
+- AbortController, AbortSignal and race conditions.
+- Component reusability and selective subscriptions.
+- API mocking, test isolation and asynchronous testing.
+- Code coverage analysis and network debugging.
+
+### Testing and verification
+
+- Test files: 3 passed.
+- Unit tests: 11 passed.
+- Statement coverage: 94.11%.
+- Branch coverage: 85.18%.
+- Function coverage: 100%.
+- Line coverage: 93.33%.
+- TypeScript and formatting checks passed.
+- Linting passed with zero warnings and errors.
+- Production build passed.
 
 ### AI assistance
 
-Used AI to understand asynchronous state management,
-review implementation examples and troubleshoot
-TypeScript, linting and runtime errors.
+Used AI to compare implementation and testing approaches,
+understand asynchronous state management, request cancellation
+and race conditions, receive code examples, troubleshoot
+TypeScript and runtime errors, and interpret testing and
+coverage reports.
 
 ### Next steps
 
-- Implement category filtering.
-- Implement shopping cart functionality.
+- Implement shopping cart state management.
+- Implement cart actions and quantity controls.
+- Connect product cards to the shopping cart.
+- Verify selective component subscriptions.
