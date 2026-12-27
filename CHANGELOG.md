@@ -100,3 +100,51 @@ Zustand concepts, receive implementation examples.
 ### Next steps
 
 - Begin Feature 3: Products and cart in the store.
+
+## 2026-12-27 — Feature 3: Products and Cart in the Store
+
+### Decision 1 — Product data source
+
+**Options considered:** Local products.json and live Fake Store API requests.
+
+**Decision:** Fetch products directly from Fake Store API.
+
+**Justification:**
+
+I chose live API requests because I want to gain more experience
+working with external APIs and asynchronous JavaScript. This approach
+allows me to practice loading and error handling, manage asynchronous
+actions in Zustand and receive updated product information when
+available. It also provides useful preparation for Task 4.
+
+### Implementation progress — Product fetching and rendering
+
+- Defined the Product TypeScript interface.
+- Created an API service for fetching products from Fake Store API.
+- Implemented asynchronous product loading in Zustand.
+- Added idle, loading, success and error states.
+- Implemented retry functionality for failed requests.
+- Created reusable ProductCard and ProductList components.
+- Displayed product images, titles, ratings and prices.
+- Successfully fetched 20 products from the API.
+
+### Concepts learned
+
+- Asynchronous Zustand actions.
+- Fetch API and async/await.
+- Conditional rendering.
+- React useEffect.
+- TypeScript component props.
+- Rendering lists using map() and unique keys.
+- Component separation and reusability.
+
+### AI assistance
+
+Used AI to understand asynchronous state management,
+review implementation examples and troubleshoot
+TypeScript, linting and runtime errors.
+
+### Next steps
+
+- Implement category filtering.
+- Implement shopping cart functionality.
