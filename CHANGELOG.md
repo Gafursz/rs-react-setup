@@ -230,3 +230,67 @@ coverage reports.
 - Implement cart actions and quantity controls.
 - Connect product cards to the shopping cart.
 - Verify selective component subscriptions.
+
+### Decision 6 — Shopping cart data structure
+
+**Options considered:** Array of cart items and an object keyed
+by product ID.
+
+**Decision:** Object keyed by product ID with quantities as values.
+
+**Justification:**
+
+I chose an object keyed by product ID because it allows direct
+access to individual quantities without searching an array.
+It prevents duplicate entries, simplifies quantity updates
+and allows each product card to subscribe to its own quantity
+using Zustand selectors.
+
+### Decision 7 — Retaining product information
+
+**Options considered:** Maintaining a product dictionary in
+Zustand and fetching missing product details on demand.
+
+**Decision:** Maintain a separate productsById dictionary.
+
+**Justification:**
+
+I chose a product dictionary because it provides fast product
+lookups with O(1) average complexity and avoids additional API
+requests for previously loaded products. It simplifies subtotal
+and total calculations and keeps product information available
+across category changes and temporary network failures.
+It also allows me to practice normalized state management.
+
+### Decision 8 — Shopping cart actions
+
+**Options considered:** Separate cart actions and a single
+quantity update action.
+
+**Decision:** Implement separate addToCart, decreaseQuantity
+and removeFromCart actions.
+
+**Justification:**
+
+I chose separate cart actions because they are easier to
+understand, maintain and debug. Each action has a clear
+responsibility, and keeping quantity calculations inside
+Zustand simplifies React components and makes individual
+actions easier to test.
+
+### Decision 9 — Quantity decrease behavior
+
+**Options considered:** Automatically removing products when
+quantity reaches zero and disabling the decrease button when
+quantity reaches one.
+
+**Decision:** Automatically remove products when their
+quantity reaches zero.
+
+**Justification:**
+
+I chose automatic removal because it simplifies user interactions,
+reduces the number of buttons required on product cards and
+keeps the interface clean. When the quantity reaches zero,
+the product is removed from the cart and the Add to cart
+button becomes available again.

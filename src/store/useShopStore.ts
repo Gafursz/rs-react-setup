@@ -1,60 +1,98 @@
-import { create } from 'zustand';
+import { create, type StoreApi } from 'zustand';
 import type { Product } from '../types/Product';
 import { fetchProducts } from '../api/products';
 
-type LoadingStatus = 'idle' | 'loading' | 'success' | 'error';
-
 interface ShopState {
   selectedCategory: string;
-  setCategory: (category: string) => void;
   products: Product[];
-  status: LoadingStatus;
+  productsById: Partial<Record<number, Product>>;
+  cart: Partial<Record<number, number>>;
+  status: 'idle' | 'loading' | 'success' | 'error';
+
+  setCategory: (category: string) => void;
+  addToCart: (productId: number) => void;
+  decreaseQuantity: (productId: number) => void;
+  removeFromCart: (productId: number) => void;
   loadProducts: (category?: string) => Promise<void>;
 }
 
-let activeController: AbortController | null = null;
+function createProductLoader(store: StoreApi<ShopState>) {
+  let activeController: AbortController | null = null;
 
-export const useShopStore = create<ShopState>()((set, get) => ({
-  selectedCategory: 'all',
-  products: [],
-  status: 'idle',
-
-  setCategory: (category) => {
-    void get().loadProducts(category);
-  },
-
-  loadProducts: async (category = get().selectedCategory) => {
-    const { status, selectedCategory } = get();
+  return async (category = store.getState().selectedCategory) => {
+    const { status, selectedCategory } = store.getState();
 
     if (category === selectedCategory && (status === 'loading' || status === 'success')) {
       return;
     }
 
     activeController?.abort();
+    activeController = new AbortController();
 
-    const controller = new AbortController();
-    activeController = controller;
+    const { signal } = activeController;
 
-    set({ selectedCategory: category, status: 'loading' });
+    store.setState({ selectedCategory: category, status: 'loading' });
 
     try {
-      const products = await fetchProducts(category, controller.signal);
+      const products = await fetchProducts(category, signal);
 
-      if (activeController !== controller) {
+      if (signal.aborted) {
         return;
       }
 
-      set({ products, status: 'success' });
+      const productsById = { ...store.getState().productsById };
+
+      for (const product of products) {
+        productsById[product.id] = product;
+      }
+
+      store.setState({ products, productsById, status: 'success' });
     } catch {
-      if (activeController !== controller) {
-        return;
+      if (!signal.aborted) {
+        store.setState({ status: 'error' });
       }
-
-      set({ status: 'error' });
     } finally {
-      if (activeController === controller) {
+      if (!signal.aborted) {
         activeController = null;
       }
     }
+  };
+}
+export const useShopStore = create<ShopState>()((set, get, store) => ({
+  selectedCategory: 'all',
+  products: [],
+  productsById: {},
+  cart: {},
+  status: 'idle',
+
+  loadProducts: createProductLoader(store),
+
+  setCategory: (category) => void get().loadProducts(category),
+
+  addToCart: (productId) => {
+    const { cart } = get();
+    set({ cart: { ...cart, [productId]: (cart[productId] ?? 0) + 1 } });
+  },
+
+  decreaseQuantity: (productId) => {
+    const { cart, removeFromCart } = get();
+    const quantity = cart[productId];
+
+    if (!quantity) {
+      return;
+    }
+
+    if (quantity === 1) {
+      removeFromCart(productId);
+      return;
+    }
+
+    set({ cart: { ...cart, [productId]: quantity - 1 } });
+  },
+
+  removeFromCart: (productId) => {
+    const cart = { ...get().cart };
+    delete cart[productId];
+    set({ cart });
   },
 }));
