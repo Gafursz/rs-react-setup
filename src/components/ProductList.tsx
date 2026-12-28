@@ -7,7 +7,7 @@ interface ProductListProps {
 
 export function ProductList({ products }: ProductListProps) {
   return (
-    <section aria-label="Products">
+    <section className="products" aria-label="Products">
       {products.map((product) => (
         <ProductCard key={product.id} product={product} />
       ))}

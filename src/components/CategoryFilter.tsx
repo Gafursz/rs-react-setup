@@ -1,31 +1,52 @@
+import { useEffect } from 'react';
 import { useShopStore } from '../store/useShopStore';
+import { Icon } from './Icon';
 
 const categories = [
-  { value: 'all', label: 'All products' },
-  { value: 'electronics', label: 'Electronics' },
-  { value: "men's clothing", label: "Men's clothing" },
-  { value: "women's clothing", label: "Women's clothing" },
-  { value: 'jewelery', label: 'Jewelry' },
-];
+  { hash: '#/all', value: 'all', label: 'All products', icon: 'grid' },
+  { hash: '#/men', value: "men's clothing", label: "Men's clothing", icon: 'shirt' },
+  { hash: '#/women', value: "women's clothing", label: "Women's clothing", icon: 'dress' },
+  { hash: '#/jewelry', value: 'jewelery', label: 'Jewelry', icon: 'gem' },
+  { hash: '#/electronics', value: 'electronics', label: 'Electronics', icon: 'monitor' },
+] as const;
 
-export function CategoryFilter() {
-  const selectedCategory = useShopStore((state) => state.selectedCategory);
-  const setCategory = useShopStore((state) => state.setCategory);
+export function CategoryHeading({ count }: { count: number }) {
+  const selected = useShopStore((state) => state.selectedCategory);
+  const category = categories.find((item) => item.value === selected);
 
   return (
-    <section aria-label="Product categories">
-      {categories.map((category) => (
-        <button
-          key={category.value}
-          type="button"
-          aria-pressed={selectedCategory === category.value}
-          onClick={() => setCategory(category.value)}
-        >
-          {category.label}
-        </button>
-      ))}
+    <div className="catalog-heading">
+      <h2>{category?.label ?? 'All products'}</h2>
+      <span>
+        {count} {count === 1 ? 'product' : 'products'}
+      </span>
+    </div>
+  );
+}
 
-      <p>Selected category: {selectedCategory}</p>
-    </section>
+export function CategoryFilter() {
+  const selected = useShopStore((state) => state.selectedCategory);
+  const setCategory = useShopStore((state) => state.setCategory);
+
+  useEffect(() => {
+    function syncCategory() {
+      const category = categories.find((item) => item.hash === window.location.hash);
+      setCategory(category?.value ?? 'all');
+    }
+
+    syncCategory();
+    window.addEventListener('hashchange', syncCategory);
+    return () => window.removeEventListener('hashchange', syncCategory);
+  }, [setCategory]);
+
+  return (
+    <nav aria-label="Product categories">
+      {categories.map(({ hash, value, label, icon }) => (
+        <a key={hash} href={hash} aria-current={selected === value ? 'page' : undefined}>
+          <Icon name={icon} />
+          {label}
+        </a>
+      ))}
+    </nav>
   );
 }

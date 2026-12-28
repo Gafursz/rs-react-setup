@@ -2,7 +2,9 @@ import { create, type StoreApi } from 'zustand';
 import type { Product } from '../types/Product';
 import { fetchProducts } from '../api/products';
 
-interface ShopState {
+export interface ShopState {
+  isCartOpen: boolean;
+  setCartOpen: (isOpen: boolean) => void;
   selectedCategory: string;
   products: Product[];
   productsById: Partial<Record<number, Product>>;
@@ -63,6 +65,8 @@ export const useShopStore = create<ShopState>()((set, get, store) => ({
   products: [],
   productsById: {},
   cart: {},
+  isCartOpen: false,
+  setCartOpen: (isOpen) => set({ isCartOpen: isOpen }),
   status: 'idle',
 
   loadProducts: createProductLoader(store),

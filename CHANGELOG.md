@@ -294,3 +294,86 @@ reduces the number of buttons required on product cards and
 keeps the interface clean. When the quantity reaches zero,
 the product is removed from the cart and the Add to cart
 button becomes available again.
+
+## 2026-12-28 — Feature 4: Cart Summary and Flyout
+
+### Decision 1 — Cart totals
+
+**Options considered:** Storing totals in Zustand and calculating
+totals dynamically.
+
+**Decision:** Calculate totals dynamically.
+
+**Justification:**
+
+I chose to calculate totals from product prices and quantities
+to avoid storing duplicate information and keep totals accurate
+whenever the cart changes.
+
+### Decision 2 — Cart visibility
+
+**Options considered:** Local React state and Zustand.
+
+**Decision:** Manage cart visibility through Zustand.
+
+**Justification:**
+
+I chose Zustand so different components can open and close
+the cart without passing props through multiple components.
+
+### Decision 3 — Navigation
+
+**Options considered:** React Router and native hash navigation.
+
+**Decision:** Native hash navigation.
+
+**Justification:**
+
+I chose hash navigation because the application only needs
+simple navigation between views. It avoids additional dependencies,
+keeps the implementation lightweight and supports browser
+back and forward navigation.
+
+### Implementation progress
+
+- Created reusable CartButton, CartPanel and CartItem components.
+- Implemented dynamic item counts and cart totals.
+- Created reusable quantity controls.
+- Implemented individual product removal.
+- Added an empty cart state.
+- Preserved cart contents across category navigation.
+- Implemented responsive desktop and mobile cart layouts.
+- Added Escape key and Continue shopping functionality.
+- Implemented currency formatting.
+
+### Concepts learned
+
+- Derived state and Zustand selectors.
+- Selective subscriptions and useShallow.
+- Native hash navigation and hashchange events.
+- Responsive layouts and conditional rendering.
+- Currency formatting using Intl.NumberFormat.
+- Component integration testing.
+
+### Testing and verification
+
+- Test files: 4 passed.
+- Unit tests: 19 passed.
+- Statement coverage: 93.75%.
+- Branch coverage: 80.76%.
+- Function coverage: 96.96%.
+- Line coverage: 94.02%.
+- TypeScript, formatting and linting checks passed.
+- Production build passed.
+
+### AI assistance
+
+Used AI to compare implementation approaches, understand
+derived state and navigation including generating implementation code,
+review component integration and interpret testing results.
+I selected the implementation decisions and verified the
+application locally.
+
+### Next steps
+
+- Implement light and dark themes using React Context API.

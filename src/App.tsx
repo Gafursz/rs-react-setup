@@ -1,36 +1,80 @@
-import { useEffect } from 'react';
-import { CategoryFilter } from './components/CategoryFilter';
+import { useEffect, useState } from 'react';
+import { CartButton } from './components/CartButton';
+import { CartPanel } from './components/CartPanel';
+import { CategoryFilter, CategoryHeading } from './components/CategoryFilter';
+import { Icon } from './components/Icon';
 import { ProductList } from './components/ProductList';
 import { useShopStore } from './store/useShopStore';
+import './shop.css';
 
-export function App() {
+function Catalog() {
   const products = useShopStore((state) => state.products);
   const status = useShopStore((state) => state.status);
   const loadProducts = useShopStore((state) => state.loadProducts);
 
-  useEffect(() => {
-    void loadProducts();
-  }, [loadProducts]);
+  if (status === 'error') {
+    return (
+      <div role="alert" className="notice">
+        <p>Failed to load products.</p>
+        <button type="button" onClick={() => void loadProducts()}>
+          Try again
+        </button>
+      </div>
+    );
+  }
+
+  if (status !== 'success') {
+    return <output className="notice">Loading products...</output>;
+  }
 
   return (
-    <main>
-      <h1>Marketly Mini-shop</h1>
+    <>
+      <CategoryHeading count={products.length} />
+      <ProductList products={products} />
+    </>
+  );
+}
 
-      <CategoryFilter />
+function useMobileLayout() {
+  const [mobile, setMobile] = useState(false);
 
-      {(status === 'idle' || status === 'loading') && <output>Loading products...</output>}
+  useEffect(() => {
+    if (!window.matchMedia) {
+      return;
+    }
+    const query = window.matchMedia('(max-width: 800px)');
+    const update = () => setMobile(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
 
-      {status === 'error' && (
-        <div role="alert">
-          <p>Failed to load products.</p>
+  return mobile;
+}
 
-          <button type="button" onClick={() => void loadProducts()}>
-            Try again
-          </button>
+export function App() {
+  const open = useShopStore((state) => state.isCartOpen);
+  const mobile = useMobileLayout();
+  const overlay = mobile && open;
+
+  return (
+    <>
+      <header>
+        <div className="bar">
+          <h1>
+            <Icon name="bag" />
+            Marketly<span className="sr-only"> Mini-shop</span>
+          </h1>
+          <CartButton />
         </div>
-      )}
-
-      {status === 'success' && <ProductList products={products} />}
-    </main>
+      </header>
+      <main className={open ? 'with-cart' : ''}>
+        <div className="catalog" inert={overlay}>
+          <CategoryFilter />
+          <Catalog />
+        </div>
+        {open && <CartPanel />}
+      </main>
+    </>
   );
 }
