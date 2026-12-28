@@ -1,4 +1,6 @@
 import { create, type StoreApi } from 'zustand';
+import { persist } from 'zustand/middleware';
+import { cartPersistence } from './cartPersistence';
 import type { Product } from '../types/Product';
 import { fetchProducts } from '../api/products';
 
@@ -60,43 +62,49 @@ function createProductLoader(store: StoreApi<ShopState>) {
     }
   };
 }
-export const useShopStore = create<ShopState>()((set, get, store) => ({
-  selectedCategory: 'all',
-  products: [],
-  productsById: {},
-  cart: {},
-  isCartOpen: false,
-  setCartOpen: (isOpen) => set({ isCartOpen: isOpen }),
-  status: 'idle',
 
-  loadProducts: createProductLoader(store),
+export const useShopStore = create<ShopState>()(
+  persist(
+    (set, get, store) => ({
+      selectedCategory: 'all',
+      products: [],
+      productsById: {},
+      cart: {},
+      isCartOpen: false,
+      setCartOpen: (isOpen) => set({ isCartOpen: isOpen }),
+      status: 'idle',
 
-  setCategory: (category) => void get().loadProducts(category),
+      loadProducts: createProductLoader(store),
 
-  addToCart: (productId) => {
-    const { cart } = get();
-    set({ cart: { ...cart, [productId]: (cart[productId] ?? 0) + 1 } });
-  },
+      setCategory: (category) => void get().loadProducts(category),
 
-  decreaseQuantity: (productId) => {
-    const { cart, removeFromCart } = get();
-    const quantity = cart[productId];
+      addToCart: (productId) => {
+        const { cart } = get();
+        set({ cart: { ...cart, [productId]: (cart[productId] ?? 0) + 1 } });
+      },
 
-    if (!quantity) {
-      return;
-    }
+      decreaseQuantity: (productId) => {
+        const { cart, removeFromCart } = get();
+        const quantity = cart[productId];
 
-    if (quantity === 1) {
-      removeFromCart(productId);
-      return;
-    }
+        if (!quantity) {
+          return;
+        }
 
-    set({ cart: { ...cart, [productId]: quantity - 1 } });
-  },
+        if (quantity === 1) {
+          removeFromCart(productId);
+          return;
+        }
 
-  removeFromCart: (productId) => {
-    const cart = { ...get().cart };
-    delete cart[productId];
-    set({ cart });
-  },
-}));
+        set({ cart: { ...cart, [productId]: quantity - 1 } });
+      },
+
+      removeFromCart: (productId) => {
+        const cart = { ...get().cart };
+        delete cart[productId];
+        set({ cart });
+      },
+    }),
+    cartPersistence,
+  ),
+);

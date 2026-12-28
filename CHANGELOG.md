@@ -465,3 +465,81 @@ I selected the design decisions and verified the implementation locally.
 
 - Explain the rationale for using Context for the theme
   and Zustand for the shopping cart.
+
+## 2026-12-28 — Feature 6: Context vs Store Rationale
+
+### Why React Context API for theme management?
+
+I chose React Context API because the theme is a global UI
+preference that affects the entire application and changes
+relatively infrequently.
+
+Context allows components to access and update the theme
+without passing props through multiple component levels.
+
+When the provided context value changes, all components
+consuming it re-render. This is acceptable for theme management
+because the application's appearance needs to update consistently.
+
+### Why Zustand for shopping cart management?
+
+I chose Zustand because the shopping cart contains frequently
+changing state, including product quantities, selected items
+and cart visibility.
+
+Different components require access to different parts of this
+state. Zustand allows me to centralize cart logic, organize
+actions and manage updates efficiently.
+
+Its built-in persist middleware will also simplify cart
+persistence in Feature 7.
+
+### Performance advantage of selective subscriptions
+
+Zustand allows components to subscribe to specific parts
+of the store using selectors.
+
+For example, each product's quantity controls subscribe to
+their own quantity, while the header subscribes to the total
+number of items and the total price.
+
+When one product's quantity changes, unrelated product cards
+can avoid unnecessary re-renders because their selected
+values remain unchanged.
+
+React Context re-renders all consumers whenever its provided
+value changes. Selective subscriptions make Zustand suitable
+for frequently updated cart state.
+
+### AI assistance
+
+Used AI to review my explanation, verify technical accuracy
+and improve the structure and readability of my rationale.
+
+## 2026-12-28 — Feature 7: Cart persistence
+
+### Decisions
+
+- Use Zustand's persist middleware with localStorage so the cart is restored
+  automatically when the store starts.
+- Save quantities and product details only for items in the cart. This lets
+  the cart display names and calculate totals even when the current category
+  contains different products.
+- Refresh saved details when a normal catalog request returns a matching
+  product. This avoids extra requests. Until then, the cart shows the last
+  known price, which may be outdated.
+- Keep the cart panel closed on reload and leave the theme, active category,
+  request status and calculated totals out of the saved data.
+
+### Verification
+
+- All 24 tests passed across six files. Line coverage reached 93.56%.
+- TypeScript, linting, formatting and the production build passed.
+- A Chromium check with mocked API responses confirmed the cart survives a
+  reload and an API failure. A price change updated the total when the
+  matching category loaded. Removed items stayed out of the cart on reload.
+
+### AI assistance
+
+I selected the persistence and price update strategies, AI explained and guided me to generated the
+store changes and tests and checked the behavior in a browser.
