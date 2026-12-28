@@ -4,6 +4,7 @@ import { CartPanel } from './components/CartPanel';
 import { CategoryFilter, CategoryHeading } from './components/CategoryFilter';
 import { Icon } from './components/Icon';
 import { ProductList } from './components/ProductList';
+import { ThemeButton, ThemeProvider } from './components/Theme';
 import { useShopStore } from './store/useShopStore';
 import './shop.css';
 
@@ -58,13 +59,14 @@ export function App() {
   const overlay = mobile && open;
 
   return (
-    <>
+    <ThemeProvider>
       <header>
         <div className="bar">
           <h1>
             <Icon name="bag" />
             Marketly<span className="sr-only"> Mini-shop</span>
           </h1>
+          <ThemeButton />
           <CartButton />
         </div>
       </header>
@@ -75,6 +77,6 @@ export function App() {
         </div>
         {open && <CartPanel />}
       </main>
-    </>
+    </ThemeProvider>
   );
 }

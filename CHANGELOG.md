@@ -377,3 +377,91 @@ application locally.
 ### Next steps
 
 - Implement light and dark themes using React Context API.
+
+## 2026-12-28 — Feature 5: Theme via Context API
+
+### Decision 1 — Default theme
+
+**Options considered:** Default light mode and system preference detection.
+
+**Decision:** Default light mode.
+
+**Justification:**
+
+I chose light mode as the default because it simplifies implementation,
+provides a consistent initial appearance and requires less code.
+
+### Decision 2 — Theme styling
+
+**Options considered:** CSS variables and conditional CSS classes.
+
+**Decision:** CSS variables.
+
+**Justification:**
+
+I chose CSS variables because they allow me to manage theme colors
+centrally, reduce duplicated styles and maintain the existing layout.
+
+### Decision 3 — Theme switch design
+
+**Options considered:** Single toggle button and two-button switch.
+
+**Decision:** Single toggle button.
+
+**Justification:**
+
+I chose a single toggle button because it is simple, compact,
+easy to implement and requires less space in the header.
+
+### Decision 4 — Theme persistence
+
+**Options considered:** React state only and localStorage persistence.
+
+**Decision:** React state only.
+
+**Justification:**
+
+Theme persistence is optional for this task. I decided to keep
+the implementation simple and reset the theme to light mode
+when the application reloads.
+
+### Implementation progress
+
+- Created ThemeContext and ThemeProvider.
+- Implemented theme switching using React Context API.
+- Added a single sun/moon toggle button before the cart.
+- Implemented CSS variables for both themes.
+- Applied theme changes across the entire application.
+- Preserved the existing layout and cart functionality.
+
+### Concepts learned
+
+- React Context API.
+- createContext, useContext and Context Provider.
+- Managing shared state with useState.
+- Synchronizing theme attributes using useEffect.
+- CSS custom properties.
+- Testing theme switching and default state.
+
+### Testing and verification
+
+- Test files: 5 passed.
+- Unit tests: 21 passed.
+- Statement coverage: 93.71%.
+- Branch coverage: 81.39%.
+- Function coverage: 97.22%.
+- Line coverage: 93.91%.
+- TypeScript, formatting and linting checks passed.
+- Production build passed.
+
+### AI assistance
+
+Used AI to compare theme implementation approaches, generate
+design mockups, guide me to create
+automated tests and interpret verification results.
+I selected the design decisions and verified the implementation locally.
+
+### Next steps
+
+- Explain the rationale for using Context for the theme
+  and Zustand for the shopping cart.
