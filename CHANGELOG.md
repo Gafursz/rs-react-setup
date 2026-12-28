@@ -37,7 +37,7 @@ the project setup steps and interpret terminal output.
 - Decide on the product data source.
 - Plan the application architecture.
 
-## 2026-12-27 — Feature 2: State Library Setup
+## 2026-12-26 — Feature 2: State Library Setup
 
 ### Completed
 
@@ -295,7 +295,7 @@ keeps the interface clean. When the quantity reaches zero,
 the product is removed from the cart and the Add to cart
 button becomes available again.
 
-## 2026-12-28 — Feature 4: Cart Summary and Flyout
+## 2026-12-27 — Feature 4: Cart Summary and Flyout
 
 ### Decision 1 — Cart totals
 
@@ -378,7 +378,7 @@ application locally.
 
 - Implement light and dark themes using React Context API.
 
-## 2026-12-28 — Feature 5: Theme via Context API
+## 2026-12-27 — Feature 5: Theme via Context API
 
 ### Decision 1 — Default theme
 
@@ -411,7 +411,7 @@ centrally, reduce duplicated styles and maintain the existing layout.
 **Justification:**
 
 I chose a single toggle button because it is simple, compact,
-easy to implement and requires less space in the header.
+easy to implement.
 
 ### Decision 4 — Theme persistence
 
@@ -541,7 +541,7 @@ and improve the structure and readability of my rationale.
 
 ### AI assistance
 
-I selected the persistence and price update strategies, AI explained and guided me to generated the
+I selected the persistence and price update strategies, AI explained me to generate the
 store changes and tests and checked the behavior in a browser.
 
 ## 2026-12-28 — Feature 8: Unit Tests

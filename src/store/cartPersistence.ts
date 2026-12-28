@@ -43,9 +43,7 @@ export const cartPersistence: PersistOptions<ShopState, SavedCart> = {
     setItem: (key, value) => {
       try {
         localStorage.setItem(key, value);
-      } catch {
-        // A full or blocked storage area should not interrupt shopping.
-      }
+      } catch {}
     },
   })),
 };
