@@ -543,3 +543,56 @@ and improve the structure and readability of my rationale.
 
 I selected the persistence and price update strategies, AI explained and guided me to generated the
 store changes and tests and checked the behavior in a browser.
+
+## 2026-12-28 — Feature 8: Unit Tests
+
+### Implementation and verification
+
+Reviewed the existing automated tests covering Zustand actions,
+cart selectors, product components, API requests, cart persistence
+and React Theme Context.
+
+All 24 unit tests passed, and coverage exceeded the required
+thresholds.
+
+- Statement coverage: 93.40%
+- Branch coverage: 83.00%
+- Function coverage: 96.15%
+- Line coverage: 93.56%
+
+## 2026-12-28 — Feature 9: End-to-End Tests
+
+### Decision 1 — API testing strategy
+
+I chose live Fake Store API requests to test real application
+behavior and gain experience with external API integration.
+I accepted the dependency on network availability.
+
+### Decision 2 — Test structure
+
+I chose inline selectors because they are easier to understand
+and maintain for a small application with limited user journeys.
+
+### Decision 3 — Test organization
+
+I chose four independent user journeys to improve test isolation,
+simplify debugging and prevent tests from affecting each other.
+
+### Implementation
+
+- Tested adding products to the cart.
+- Tested increasing and decreasing quantities.
+- Tested product removal.
+- Verified cart persistence across navigation and page reloads.
+- Verified switching between light and dark themes.
+
+### Testing and verification
+
+- All 5 Playwright tests passed.
+- Successfully tested the production build in headless Chromium.
+- TypeScript, linting and formatting checks passed.
+
+### AI assistance
+
+Used AI to compare testing strategies, review selectors, troubleshoot test failures and interpret
+verification results.
